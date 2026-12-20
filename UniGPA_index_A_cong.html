@@ -1,0 +1,1064 @@
+<title>UniGPA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+/* Bố cục: một cột tối đa 1040px. Mỗi tab có một màu pastel riêng (xanh da trời, bạc hà, tím nhạt, đào, vàng bơ) trên nền trắng và xanh da trời. */
+:root{
+  --bg:#D9ECFA; --surface:#FFFFFF; --surface-2:#EEF7FD; --line:#BFDDF2;
+  --ink:#26455F; --ink-2:#5C7892; --blue-strong:#3680B5; --on-brand:#17405F;
+  --sky-bg:#C3E2F8; --sky-fg:#22608F; --f-sky:#8EC6F0;
+  --sky-bg2:#EBF6FE; --mint-bg2:#EFFAF4; --lilac-bg2:#F6F3FE; --peach-bg2:#FFF4EC; --butter-bg2:#FFF9E5; --rose-bg2:#FFF0F4;
+  --mint-bg:#D3F1E4; --mint-fg:#1B6A4B; --f-mint:#84D5B2;
+  --lilac-bg:#E4DFFA; --lilac-fg:#52429F; --f-lilac:#B7AAF2;
+  --peach-bg:#FDE3D3; --peach-fg:#934620; --f-peach:#F7B792;
+  --butter-bg:#FAEFC3; --butter-fg:#745403; --f-butter:#F2D675;
+  --rose-bg:#F9DAE2; --rose-fg:#92304B; --f-rose:#F2A5B8;
+  --logo-a:#9AD6F8; --logo-b:#C9B9F6; --logo-c:#F9B9D1; --word-a:#3B8FCB; --word-b:#9A7FE6; --word-c:#EE7AA6;
+  --blk-l:88%; --blk-t:24%;
+  --shadow:0 1px 2px rgba(22,52,77,.04),0 6px 20px rgba(80,150,210,.07);
+  --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1925; --surface:#132436; --surface-2:#1A3148; --line:#26435E;
+    --ink:#E7F2FB; --ink-2:#9DB8CE; --blue-strong:#8FCBF5; --on-brand:#07192A;
+    --sky-bg:#1B3D5A; --sky-fg:#A4D5F6; --f-sky:#4E9AD1;
+    --mint-bg:#163A2E; --mint-fg:#94E0BD; --f-mint:#4DB58A;
+    --lilac-bg:#2B2752; --lilac-fg:#C6BCF8; --f-lilac:#8776D8;
+    --peach-bg:#43291D; --peach-fg:#F7C2A3; --f-peach:#D98A5E;
+    --butter-bg:#3D3414; --butter-fg:#F3D98F; --f-butter:#C9A63A;
+    --rose-bg:#442230; --rose-fg:#F5ADBF; --f-rose:#D6718E;
+    --logo-a:#6DB4E6; --logo-b:#9E8EE3; --logo-c:#E08BB0; --word-a:#8FCBF5; --word-b:#BDB1F8; --word-c:#F5A6C6;
+    --sky-bg2:#162F45; --mint-bg2:#142F28; --lilac-bg2:#221F42; --peach-bg2:#35231A; --butter-bg2:#31290F; --rose-bg2:#35202A;
+    --blk-l:27%; --blk-t:88%;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#0D1925; --surface:#132436; --surface-2:#1A3148; --line:#26435E;
+    --ink:#E7F2FB; --ink-2:#9DB8CE; --blue-strong:#8FCBF5; --on-brand:#07192A;
+    --sky-bg:#1B3D5A; --sky-fg:#A4D5F6; --f-sky:#4E9AD1;
+    --mint-bg:#163A2E; --mint-fg:#94E0BD; --f-mint:#4DB58A;
+    --lilac-bg:#2B2752; --lilac-fg:#C6BCF8; --f-lilac:#8776D8;
+    --peach-bg:#43291D; --peach-fg:#F7C2A3; --f-peach:#D98A5E;
+    --butter-bg:#3D3414; --butter-fg:#F3D98F; --f-butter:#C9A63A;
+    --rose-bg:#442230; --rose-fg:#F5ADBF; --f-rose:#D6718E;
+    --logo-a:#6DB4E6; --logo-b:#9E8EE3; --logo-c:#E08BB0; --word-a:#8FCBF5; --word-b:#BDB1F8; --word-c:#F5A6C6;
+    --sky-bg2:#162F45; --mint-bg2:#142F28; --lilac-bg2:#221F42; --peach-bg2:#35231A; --butter-bg2:#31290F; --rose-bg2:#35202A;
+    --blk-l:27%; --blk-t:88%;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font);-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:0 auto;padding-block:12px 112px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(1.35rem,4.2vw,1.85rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.1rem;font-weight:650;display:flex;align-items:center}
+h3{font-size:1rem;font-weight:650}
+p{margin:0}
+.muted{color:var(--ink-2)}
+:focus-visible{outline:2px solid var(--blue-strong);outline-offset:2px;border-radius:6px}
+button{font:inherit;color:inherit}
+a{color:inherit}
+
+/* Tông màu pastel dùng chung */
+.t-sky{background:var(--sky-bg);color:var(--sky-fg)}
+.t-mint{background:var(--mint-bg);color:var(--mint-fg)}
+.t-lilac{background:var(--lilac-bg);color:var(--lilac-fg)}
+.t-peach{background:var(--peach-bg);color:var(--peach-fg)}
+.t-butter{background:var(--butter-bg);color:var(--butter-fg)}
+.t-rose{background:var(--rose-bg);color:var(--rose-fg)}
+.fl-sky{background:var(--f-sky)}.fl-mint{background:var(--f-mint)}.fl-lilac{background:var(--f-lilac)}
+.fl-peach{background:var(--f-peach)}.fl-butter{background:var(--f-butter)}.fl-rose{background:var(--f-rose)}
+.c-sky{--dot:var(--f-sky);--tint:var(--sky-bg2);--tint-line:var(--sky-bg)}.c-mint{--dot:var(--f-mint);--tint:var(--mint-bg2);--tint-line:var(--mint-bg)}.c-lilac{--dot:var(--f-lilac);--tint:var(--lilac-bg2);--tint-line:var(--lilac-bg)}
+.c-peach{--dot:var(--f-peach);--tint:var(--peach-bg2);--tint-line:var(--peach-bg)}.c-butter{--dot:var(--f-butter);--tint:var(--butter-bg2);--tint-line:var(--butter-bg)}.c-rose{--dot:var(--f-rose);--tint:var(--rose-bg2);--tint-line:var(--rose-bg)}
+
+/* Header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:6px 14px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none}
+.logo{flex:none;display:block}
+.word{display:block;font-weight:800;font-size:1.6rem;letter-spacing:-.02em;line-height:1;color:var(--word-a)}
+.word em{font-style:normal;color:var(--word-b)}
+@supports (-webkit-background-clip:text) or (background-clip:text){
+  .word em{background:linear-gradient(90deg,var(--word-b),var(--word-c));-webkit-background-clip:text;background-clip:text;color:transparent}
+}
+.brand small{display:block;margin-top:3px;font-size:.74rem;color:var(--ink-2);line-height:1.2}
+.hr{display:flex;align-items:center;gap:8px;flex:none}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);display:grid;place-items:center;cursor:pointer;flex:none}
+.icon-btn:hover{background:var(--surface-2);color:var(--ink)}
+@media (max-width:420px){.brand small{display:none}}
+
+/* Tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:2px;background:var(--surface);border-top:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+.tabs[hidden]{display:none!important}
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;color:var(--ink-2);text-decoration:none;font-size:.72rem;font-weight:500;line-height:1.2;text-align:center}
+.tab[aria-current="page"]{font-weight:650}
+@media (min-width:860px){
+  .wrap{padding-bottom:48px}
+  .tabs{position:static;border:1px solid var(--line);border-radius:16px;padding:5px;gap:4px;background:var(--surface);box-shadow:var(--shadow);margin-bottom:16px}
+  .tab{flex-direction:row;justify-content:center;gap:8px;padding:10px 12px;font-size:.95rem}
+}
+
+/* Bố cục */
+.stack{display:flex;flex-direction:column;gap:14px}
+.hero{border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.hero p{opacity:.88;max-width:62ch;font-size:.95rem}
+.hero.prem{background:linear-gradient(135deg,var(--sky-bg),var(--lilac-bg));color:var(--lilac-fg)}
+.card{background:var(--tint,var(--surface));border:1px solid var(--tint-line,var(--line));border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.card>.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:12px}
+.card>.hd h2::before{content:"";flex:none;width:12px;height:12px;border-radius:4px;margin-right:9px;background:var(--dot,var(--f-sky))}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:720px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.g2{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.banner{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--butter-bg);color:var(--butter-fg);border-radius:14px;padding:10px 14px;font-size:.9rem;margin-bottom:14px}
+.hint{font-size:.8rem;color:var(--ink-2);line-height:1.45}
+
+/* Form */
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f label,.lbl{font-size:.8rem;font-weight:600;color:var(--ink-2)}
+input,select,textarea{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;min-height:84px}
+input:hover,select:hover,textarea:hover{border-color:var(--f-sky)}
+input[type=range]{padding:0;border:0;background:transparent;height:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;background:var(--f-sky);color:var(--on-brand);font-weight:600;font-size:.92rem;padding:10px 16px;border-radius:12px;cursor:pointer;min-height:42px;text-decoration:none}
+.btn:hover{filter:brightness(.97)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{background:var(--surface-2)}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:.84rem;border-radius:10px}
+.btn.danger{background:var(--rose-bg);color:var(--rose-fg)}
+.btn.prem{background:linear-gradient(135deg,var(--peach-bg),var(--butter-bg));color:var(--peach-fg);border-color:var(--f-peach)}
+.btn.lock{background:var(--surface-2);color:var(--ink-2);border-color:var(--line)}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:600;font-size:.88rem;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--mint-bg);color:var(--mint-fg)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:650;background:var(--sky-bg);color:var(--sky-fg);white-space:nowrap}
+.chip.ok{background:var(--mint-bg);color:var(--mint-fg)}
+.chip.warn{background:var(--butter-bg);color:var(--butter-fg)}
+.chip.bad{background:var(--rose-bg);color:var(--rose-fg)}
+.chip.wrap-t{white-space:normal}
+.days{display:flex;flex-wrap:wrap;gap:6px}
+.days label{position:relative;cursor:pointer}
+.days input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.days span{display:inline-grid;place-items:center;min-width:44px;height:40px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:.88rem;color:var(--ink-2);background:var(--surface)}
+.days input:checked+span{background:var(--peach-bg);border-color:var(--f-peach);color:var(--peach-fg)}
+.days input:focus-visible+span{outline:2px solid var(--blue-strong);outline-offset:2px}
+
+/* Ô số liệu */
+.tile{border-radius:14px;padding:14px;min-width:0}
+.tile .k{font-size:.78rem;font-weight:650;opacity:.85}
+.tile .v{font-size:1.75rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;margin-block:2px}
+.tile .s{font-size:.8rem;opacity:.88;line-height:1.4}
+.bar{height:9px;border-radius:99px;background:color-mix(in srgb,currentColor 20%,transparent);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:currentColor;border-radius:99px}
+.gbar{height:9px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden;width:100%}
+.gbar i{display:block;height:100%;border-radius:99px}
+
+/* Thang GPA */
+.scale{position:relative;margin:26px 4px 34px}
+.bands{display:flex;height:24px;border-radius:9px;overflow:hidden}
+.bands i{display:block;height:100%}
+.mk{position:absolute;top:-8px;bottom:-8px;width:0}
+.mk::before{content:"";position:absolute;left:-1px;top:8px;bottom:0;width:2px;background:currentColor}
+.mk i{position:absolute;left:-8px;top:-4px;width:16px;height:16px;background:currentColor}
+.mk.cur{color:var(--sky-fg)}.mk.cur i{border-radius:50%}
+.mk.goal{color:var(--ink)}.mk.goal i{transform:rotate(45deg) scale(.8);border-radius:2px}
+.mk.proj{color:var(--mint-fg)}.mk.proj i{clip-path:polygon(50% 100%,0 0,100% 0)}
+.ticks{position:absolute;left:0;right:0;top:32px;height:16px}
+.ticks span{position:absolute;transform:translateX(-50%);font-size:.7rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.84rem;margin-top:6px}
+.legend b{font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px;background:currentColor}
+.sw.cur{color:var(--sky-fg);border-radius:50%}.sw.goal{color:var(--ink);transform:rotate(45deg) scale(.8);border-radius:2px}.sw.proj{color:var(--mint-fg);clip-path:polygon(50% 100%,0 0,100% 0)}
+.bandnames{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.78rem;color:var(--ink-2);margin-top:10px}
+.bandnames span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+/* Hàng môn học */
+.course{display:grid;grid-template-columns:minmax(0,2fr) 84px 150px 156px minmax(0,180px) 40px;gap:10px;align-items:end;padding:14px 0;border-top:1px solid var(--line)}
+.course:first-of-type{border-top:0;padding-top:4px}
+.res{display:flex;flex-direction:column;gap:6px;min-height:44px;justify-content:center}
+.rr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grade{display:inline-grid;place-items:center;min-width:44px;height:32px;padding-inline:8px;border-radius:10px;font-weight:700;width:max-content}
+.sub{font-size:.78rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+@media (max-width:860px){
+  .course{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px}
+  .course .name{grid-column:1/3}
+  .course .res{grid-column:1/-1}
+  .course .exdel{grid-column:3}
+}
+.sim-row{display:grid;grid-template-columns:minmax(0,1.2fr) auto minmax(0,1.6fr) minmax(0,1.3fr);gap:10px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.sim-row:first-of-type{border-top:0}
+.sim-row .nm{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.stp{display:inline-flex;align-items:center;gap:6px}
+.stp button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:1.1rem;line-height:1}
+.stp output{min-width:28px;text-align:center;font-weight:650;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.sim-row{grid-template-columns:minmax(0,1fr) auto}.sim-row input[type=range]{grid-column:1/-1}.sim-row .gv{grid-column:1/-1}}
+
+/* Lịch */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cell{background:var(--surface-2);border-radius:10px;padding:8px;min-height:92px;min-width:0;display:flex;flex-direction:column;gap:5px}
+.cell.off{background:transparent;border:1px dashed var(--line)}
+.cell.out{opacity:.35}
+.cell .dt{font-size:.74rem;font-weight:650;color:var(--ink-2)}
+.cell.today .dt{color:var(--blue-strong)}
+.blk{background:hsl(var(--h) 70% var(--blk-l));color:hsl(var(--h) 55% var(--blk-t));border-radius:7px;padding:4px 7px;font-size:.76rem;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.blk.exam{background:var(--rose-bg);color:var(--rose-fg)}
+@media (max-width:900px){
+  .week{grid-template-columns:minmax(0,1fr)}
+  .cell{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px}
+  .cell .dt{flex:0 0 74px}
+  .cell.out,.cell.off.empty{display:none}
+}
+.wk{font-size:.8rem;font-weight:650;color:var(--ink-2);margin:14px 0 8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:hsl(var(--h) 70% 62%);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:9px 6px;border-top:1px solid var(--line);vertical-align:middle}
+th{font-size:.76rem;color:var(--ink-2);font-weight:600;border-top:0}
+td input{padding:7px 9px}
+.tw{overflow-x:auto}
+
+/* Premium */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{display:flex;flex-direction:column;gap:6px;text-align:left;border:2px solid transparent;border-radius:16px;padding:16px;cursor:pointer;min-width:0;font:inherit}
+.plan[aria-pressed="true"]{border-color:currentColor}
+.plan .pn{font-weight:650}
+.plan .pp{font-size:1.65rem;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.plan .pp small{font-size:.8rem;font-weight:500}
+.plan .pd{font-size:.84rem;opacity:.9}
+.ribbon{align-self:flex-start;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--surface);color:var(--lilac-fg)}
+.yes{color:var(--mint-fg);font-weight:650}.no{color:var(--ink-2)}.soon{color:var(--butter-fg);font-weight:650}
+
+/* Đánh giá */
+.stars{display:flex;gap:4px}
+.star{border:0;background:transparent;cursor:pointer;padding:3px;border-radius:10px;line-height:0}
+.star svg{width:36px;height:36px;fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-linejoin:round}
+.star.on svg{fill:var(--f-butter);stroke:var(--butter-fg)}
+.star:hover svg{stroke:var(--butter-fg)}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:.88rem;box-shadow:var(--shadow);max-width:calc(100% - 32px)}
+@media (min-width:860px){.toast{bottom:28px}}
+.toast[hidden]{display:none}
+.empty-state{text-align:center;padding:24px 12px;color:var(--ink-2)}
+ul.plain{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+.foot{margin-top:22px;font-size:.78rem;color:var(--ink-2);text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#tong-quan" aria-label="UniGPA, về màn hình chính">
+      <span class="logo" id="logoSlot"></span>
+      <span><span class="word">Uni<em>GPA</em></span><small>Mục tiêu GPA cho sinh viên</small></span>
+    </a>
+    <div class="hr">
+      <a class="btn prem sm" href="#premium" id="premBtn"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg><span id="premLbl">Nâng cấp</span></a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Đổi giao diện sáng hoặc tối" title="Đổi giao diện sáng hoặc tối">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Điều hướng chính" id="tabs"></nav>
+  <div id="banner"></div>
+  <main id="app" class="stack" aria-live="polite"></main>
+  <p class="foot">UniGPA là công cụ tham khảo do nhóm sinh viên thực hiện, không phải trang chính thức của nhà trường và không thay thế kết quả học tập chính thức. Dữ liệu chỉ lưu trên thiết bị của bạn.</p>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/*CORE-START*/
+const CORE=(function(){
+  const EPS=1e-9;
+  const DEFAULT_GRADES=[
+    {l:'F',min10:0,gp:0},{l:'D',min10:4,gp:1},{l:'D+',min10:5,gp:1.5},{l:'C',min10:5.5,gp:2},
+    {l:'C+',min10:6.5,gp:2.5},{l:'B',min10:7,gp:3},{l:'B+',min10:8,gp:3.5},{l:'A',min10:8.5,gp:4},{l:'A+',min10:9,gp:4}
+  ];
+  const DEFAULT_CLASSES=[{name:'Xuất sắc',min:3.6},{name:'Giỏi',min:3.2},{name:'Khá',min:2.5},{name:'Trung bình',min:2}];
+  function sortGrades(g){return g.slice().sort((a,b)=>a.gp-b.gp);}
+  function topGp(g){return Math.max.apply(null,g.map(x=>x.gp));}
+  function requiredAvg(G,C,T,n){if(!(n>0))return NaN;return (T*(C+n)-G*C)/n;}
+  function maxGpa(G,C,R,top){return (G*C+top*R)/(C+R);}
+  function letterFor(gp,grades){const g=sortGrades(grades);for(const x of g){if(x.gp>=gp-EPS)return x;}return g[g.length-1];}
+  function between(gp,grades){
+    const g=sortGrades(grades);let lo=null,hi=null;
+    for(const x of g){if(x.gp<=gp+EPS)lo=x;}
+    for(const x of g){if(x.gp>=gp-EPS){hi=x;break;}}
+    if(!lo)return 'dưới '+g[0].l;
+    if(!hi)return 'trên '+g[g.length-1].l;
+    if(Math.abs(lo.gp-hi.gp)<1e-6)return hi.l;
+    return 'giữa '+lo.l+' và '+hi.l;
+  }
+  function allocate(courses,A,grades,spread){
+    spread=spread==null?0.25:spread;
+    const g=sortGrades(grades);const top=g[g.length-1].gp;
+    const floor=Math.min(g.length>1?g[1].gp:g[0].gp,Math.max(A,g[0].gp));
+    const out=courses.map(()=>null);
+    const items=[];
+    courses.forEach((c,i)=>{if(c.credits>0)items.push({i:i,w:c.credits,e:3-(c.diff||3),v:0});});
+    if(!items.length)return out;
+    const W=items.reduce((s,x)=>s+x.w,0);
+    const target=Math.min(Math.max(A,floor),top);
+    items.forEach(x=>{x.v=target+spread*x.e;});
+    for(let it=0;it<60;it++){
+      items.forEach(x=>{x.v=Math.min(top,Math.max(floor,x.v));});
+      const avg=items.reduce((s,x)=>s+x.v*x.w,0)/W;
+      const diff=target-avg;
+      if(Math.abs(diff)<1e-9)break;
+      const free=items.filter(x=>diff>0?x.v<top-1e-12:x.v>floor+1e-12);
+      if(!free.length)break;
+      const Wf=free.reduce((s,x)=>s+x.w,0);
+      free.forEach(x=>{x.v+=diff*W/Wf;});
+    }
+    items.forEach(x=>{out[x.i]={gp:x.v,grade:letterFor(x.v,g)};});
+    return out;
+  }
+  function classify(gpa,classes){
+    const c=classes.slice().sort((a,b)=>b.min-a.min);
+    for(const x of c){if(gpa>=x.min-EPS)return x.name;}
+    return 'Dưới trung bình';
+  }
+  function cumulative(G,C,list){
+    let pts=G*C,cr=C;
+    list.forEach(x=>{pts+=x.gp*x.cr;cr+=x.cr;});
+    return cr>0?pts/cr:NaN;
+  }
+  function termGpa(list){
+    let pts=0,cr=0;list.forEach(x=>{pts+=x.gp*x.cr;cr+=x.cr;});
+    return cr>0?pts/cr:NaN;
+  }
+  function parseISO(s){
+    if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;
+    const p=s.split('-').map(Number);const d=new Date(p[0],p[1]-1,p[2],12);
+    return isNaN(d.getTime())?null:d;
+  }
+  function fmtISO(d){
+    const m=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');
+    return d.getFullYear()+'-'+m+'-'+dd;
+  }
+  function addDays(d,n){const x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
+  function buildSchedule(opt){
+    const hours=opt.hours,off=opt.off||[];
+    const warnings=[];
+    const items=[];
+    opt.courses.forEach((c,i)=>{
+      const ex=parseISO(c.exam);
+      if(ex&&c.credits>0)items.push({i:i,name:c.name,credits:c.credits,diff:c.diff||3,target:c.target==null?3:c.target,ex:ex,exISO:c.exam});
+    });
+    const start=parseISO(opt.startISO);
+    if(!start)return {days:[],summary:[],warnings:['Chọn ngày bắt đầu ôn.']};
+    if(!items.length)return {days:[],summary:[],warnings:['Chưa có môn nào có ngày thi. Thêm ngày thi ở tab Mục tiêu môn.']};
+    if(!(hours>0))return {days:[],summary:[],warnings:['Chọn số giờ học mỗi ngày.']};
+    let last=items[0].ex;items.forEach(x=>{if(x.ex>last)last=x.ex;});
+    if(last<start)return {days:[],summary:[],warnings:['Tất cả ngày thi đều trước ngày bắt đầu ôn.']};
+    const days=[];
+    for(let d=start;d<=last;d=addDays(d,1)){
+      const iso=fmtISO(d);
+      const exams=items.filter(x=>x.exISO===iso).map(x=>x.i);
+      const isOff=off.indexOf(d.getDay())>=0;
+      const cap=isOff?0:(exams.length?hours/2:hours);
+      days.push({date:d,iso:iso,dow:d.getDay(),off:isOff,exams:exams,cap:cap,blocks:[]});
+    }
+    const totalCap=days.reduce((s,x)=>s+x.cap,0);
+    const W=items.reduce((s,x)=>s+x.credits*(0.6+0.2*x.diff)*(0.5+x.target/4),0);
+    items.forEach(x=>{x.need=totalCap*(x.credits*(0.6+0.2*x.diff)*(0.5+x.target/4))/W;x.rem=x.need;x.got=0;});
+    days.forEach((day,di)=>{
+      if(day.cap<=0)return;
+      const slots=Math.round(day.cap/0.5);
+      const alloc={};
+      const perDayMax=Math.max(2,Math.ceil(0.6*slots));
+      for(let s=0;s<slots;s++){
+        let best=null,bu=-1;
+        const elig=items.filter(x=>x.ex>day.date&&x.rem>1e-9);
+        elig.forEach(x=>{
+          const used=alloc[x.i]||0;
+          if(elig.length>1&&used>=perDayMax)return;
+          let left=0;
+          for(let k=di;k<days.length&&days[k].date<x.ex;k++){if(days[k].cap>0)left++;}
+          const u=x.rem/Math.max(1,left);
+          if(u>bu+1e-12||(Math.abs(u-bu)<=1e-12&&best&&x.ex<best.ex)){bu=u;best=x;}
+        });
+        if(!best)break;
+        alloc[best.i]=(alloc[best.i]||0)+1;
+        best.rem-=0.5;best.got+=0.5;
+      }
+      Object.keys(alloc).forEach(k=>{day.blocks.push({i:Number(k),hours:alloc[k]*0.5});});
+    });
+    const summary=items.map(x=>({i:x.i,name:x.name,need:x.need,got:x.got,exISO:x.exISO}));
+    summary.forEach(s=>{if(s.need>0&&s.got<s.need*0.8)warnings.push('Môn "'+s.name+'" thiếu giờ ôn so với kế hoạch. Hãy bắt đầu sớm hơn hoặc tăng giờ học mỗi ngày.');});
+    return {days:days,summary:summary,warnings:warnings};
+  }
+  function icsEscape(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');}
+  function toICS(sched,courses,stamp){
+    const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//UniGPA//VI','CALSCALE:GREGORIAN'];
+    const ymd=iso=>iso.replace(/-/g,'');
+    sched.days.forEach(day=>{
+      const next=ymd(fmtISO(addDays(day.date,1)));
+      day.blocks.forEach(b=>{
+        L.push('BEGIN:VEVENT','UID:ddg-'+day.iso+'-'+b.i+'@unigpa','DTSTAMP:'+stamp,
+          'DTSTART;VALUE=DATE:'+ymd(day.iso),'DTEND;VALUE=DATE:'+next,
+          'SUMMARY:'+icsEscape('Ôn thi: '+courses[b.i].name+' ('+b.hours+' giờ)'),'END:VEVENT');
+      });
+      day.exams.forEach(i=>{
+        L.push('BEGIN:VEVENT','UID:ddg-exam-'+day.iso+'-'+i+'@unigpa','DTSTAMP:'+stamp,
+          'DTSTART;VALUE=DATE:'+ymd(day.iso),'DTEND;VALUE=DATE:'+next,
+          'SUMMARY:'+icsEscape('THI: '+courses[i].name),'END:VEVENT');
+      });
+    });
+    L.push('END:VCALENDAR');
+    return L.join('\r\n');
+  }
+  return {EPS,DEFAULT_GRADES,DEFAULT_CLASSES,sortGrades,topGp,requiredAvg,maxGpa,letterFor,between,allocate,classify,cumulative,termGpa,parseISO,fmtISO,addDays,buildSchedule,toICS};
+})();
+/*CORE-END*/
+
+(function(){
+'use strict';
+const $=(s,r)=>(r||document).querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(v,def)=>{if(typeof v==='number')return Number.isFinite(v)?v:def;const n=parseFloat(String(v==null?'':v).trim().replace(',','.'));return Number.isFinite(n)?n:def;};
+const f2=x=>Number.isFinite(x)?x.toFixed(2).replace('.',','):'–';
+const f1=x=>Number.isFinite(x)?(Math.round(x*10)/10).toString().replace('.',','):'–';
+const vnd=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'đ';
+const uid=()=>Math.random().toString(36).slice(2,8);
+const DOW=['CN','T2','T3','T4','T5','T6','T7'];
+const HUES=[205,160,35,285,340,95,245,10];
+const KEY='unigpa-v1',THEME_KEY='unigpa-theme',VERSION='1.1';
+// Dán link Google Form của nhóm vào đây (để trống nếu chưa có).
+const FEEDBACK_FORM_URL='';
+const WAITLIST_FORM_URL='';
+const FREE_COURSES=6,TRIAL_DAYS=7;
+const PLANS=[
+  {id:'thang',name:'Gói tháng',price:29000,per:'tháng',tone:'sky',note:'Dùng ngắn hạn, khoảng một ly trà sữa mỗi tháng.'},
+  {id:'hoc-ky',name:'Gói học kỳ',price:79000,per:'học kỳ (4 tháng)',tone:'lilac',note:'Khoảng 19.800đ mỗi tháng, rẻ hơn gói tháng 32%.',best:true},
+  {id:'nam',name:'Gói năm',price:199000,per:'năm',tone:'mint',note:'Khoảng 16.600đ mỗi tháng, rẻ hơn gói tháng 43%.'}
+];
+const TONES=['sky','mint','lilac','peach','butter','rose'];
+
+function today(){return CORE.fmtISO(new Date());}
+function sampleState(){
+  const t=new Date(),d=n=>CORE.fmtISO(CORE.addDays(t,n));
+  return {
+    v:1,sample:true,
+    profile:{done:'60',total:'130',gpa:'2,90',goalKey:'Giỏi',goalCustom:'3,20'},
+    mode:'steady',
+    courses:[
+      {id:uid(),name:'Kinh tế vi mô',credits:'3',diff:4,exam:d(21)},
+      {id:uid(),name:'Marketing căn bản',credits:'3',diff:3,exam:d(24)},
+      {id:uid(),name:'Quản trị học',credits:'3',diff:2,exam:d(27)},
+      {id:uid(),name:'Luật kinh doanh',credits:'2',diff:3,exam:d(31)},
+      {id:uid(),name:'Tiếng Anh chuyên ngành',credits:'3',diff:2,exam:d(35)}
+    ],
+    what:{},
+    plan:{start:today(),hours:3,off:[0]},
+    grades:JSON.parse(JSON.stringify(CORE.DEFAULT_GRADES)),
+    classes:JSON.parse(JSON.stringify(CORE.DEFAULT_CLASSES)),
+    review:{stars:0,msg:'',saved:false},
+    premium:{plan:'hoc-ky',trialUntil:0,trialUsed:false,joined:false}
+  };
+}
+function blankState(){
+  const s=sampleState();
+  s.sample=false;
+  s.profile={done:'',total:'',gpa:'',goalKey:'Giỏi',goalCustom:''};
+  s.courses=[{id:uid(),name:'',credits:'3',diff:3,exam:''}];
+  return s;
+}
+function normalize(o){
+  const b=sampleState();
+  o.plan=Object.assign({},b.plan,o.plan||{});
+  if(!Array.isArray(o.plan.off))o.plan.off=[0];
+  if(!Array.isArray(o.grades)||o.grades.length<2)o.grades=b.grades;
+  else if(!o.grades.some(x=>x&&x.l==='A+')){const a=o.grades.find(x=>x&&x.l==='A'&&Number(x.gp)===4&&Number(x.min10)===8.5);if(a&&o.grades.length===8)o.grades.push({l:'A+',min10:9,gp:4});}
+  if(!Array.isArray(o.classes)||!o.classes.length)o.classes=b.classes;
+  o.what=o.what||{};
+  o.review=Object.assign({},b.review,o.review||{});
+  o.premium=Object.assign({},b.premium,o.premium||{});
+  o.mode=o.mode==='focus'?'focus':'steady';
+  return o;
+}
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){const o=JSON.parse(raw);if(o&&o.v===1&&o.profile&&Array.isArray(o.courses))return normalize(o);}
+  }catch(e){}
+  return null;
+}
+let state=load()||sampleState();
+let saveT=null;
+function flush(){clearTimeout(saveT);try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function save(){
+  clearTimeout(saveT);
+  saveT=setTimeout(flush,200);
+}
+window.addEventListener('pagehide',flush);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();});
+function isPremium(){return state.premium.trialUntil>Date.now();}
+function daysLeft(){return Math.max(0,Math.ceil((state.premium.trialUntil-Date.now())/864e5));}
+
+/* ---------- Tính toán dùng chung ---------- */
+function goalValue(){
+  const p=state.profile;
+  if(p.goalKey==='custom')return num(p.goalCustom,NaN);
+  const c=state.classes.find(x=>x.name===p.goalKey);
+  return c?c.min:NaN;
+}
+function derive(){
+  const p=state.profile;
+  const C=num(p.done,NaN),total=num(p.total,NaN),G=num(p.gpa,NaN),T=goalValue();
+  const top=CORE.topGp(state.grades);
+  const empty=[p.done,p.total,p.gpa].some(v=>String(v).trim()==='');
+  const errors=[];
+  if(!empty){
+    if(!Number.isFinite(C)||C<0)errors.push('Số tín chỉ đã tích lũy phải là số từ 0 trở lên.');
+    if(!Number.isFinite(total)||total<=0)errors.push('Tổng tín chỉ chương trình phải lớn hơn 0.');
+    else if(Number.isFinite(C)&&C>total)errors.push('Tín chỉ đã tích lũy không thể lớn hơn tổng tín chỉ chương trình.');
+    if(!Number.isFinite(G)||G<0||G>top)errors.push('GPA hiện tại phải nằm trong khoảng 0 đến '+f2(top)+'.');
+  }
+  if(!Number.isFinite(T)||T<=0||T>top)errors.push('Mục tiêu GPA phải nằm trong khoảng 0 đến '+f2(top)+'.');
+  const ok=!empty&&!errors.length;
+  const R=ok?total-C:NaN;
+  const d={C,total,G,T,top,empty,errors,ok,R};
+  if(ok&&R>0){d.Ar=CORE.requiredAvg(G,C,T,R);d.max=CORE.maxGpa(G,C,R,top);d.min=CORE.maxGpa(G,C,R,0);}
+  return d;
+}
+function verdict(d){
+  if(!d.ok)return null;
+  if(d.R<=0)return {cls:'',text:'Đã đủ tín chỉ'};
+  if(d.Ar>d.top+1e-9)return {cls:'bad',text:'Không khả thi, kể cả toàn điểm A'};
+  if(d.Ar>3.5)return {cls:'bad',text:'Rất khó'};
+  if(d.Ar>3)return {cls:'warn',text:'Cần nỗ lực cao'};
+  if(d.Ar>2)return {cls:'ok',text:'Khả thi'};
+  return {cls:'ok',text:'Khá chắc, cần duy trì'};
+}
+function courseData(){
+  return state.courses.map(c=>({id:c.id,name:(c.name||'').trim()||'Môn chưa đặt tên',credits:Math.max(0,num(c.credits,0)),diff:Math.min(5,Math.max(1,parseInt(c.diff,10)||3)),exam:c.exam||''}));
+}
+function targetsInfo(){
+  const d=derive(),cs=courseData();
+  const n=cs.reduce((s,c)=>s+c.credits,0);
+  let A=NaN;
+  if(d.ok){
+    if(state.mode==='focus')A=CORE.requiredAvg(d.G,d.C,d.T,n);
+    else if(d.R>0)A=d.Ar;
+  }
+  const alloc=(n>0&&Number.isFinite(A))?CORE.allocate(cs,A,state.grades):cs.map(()=>null);
+  return {d,cs,n,A,alloc,infeasible:Number.isFinite(A)&&A>d.top+1e-9};
+}
+// Màu theo mức điểm: thấp là hồng, cao là xanh.
+function toneFor(gp){
+  const top=CORE.topGp(state.grades),f=top>0?gp/top:0;
+  if(f<0.5)return 'rose';
+  if(f<0.65)return 'peach';
+  if(f<0.8)return 'butter';
+  if(f<0.9)return 'mint';
+  return 'sky';
+}
+function gradeBlock(g){
+  const top=CORE.topGp(state.grades),tone=toneFor(g.gp),w=top>0?Math.max(4,Math.min(100,g.gp/top*100)):0;
+  return '<div class="rr"><span class="grade t-'+tone+'">'+esc(g.l)+'</span><span class="sub">'+f2(g.gp)+' · từ '+f1(g.min10)+'/10</span></div>'
+    +'<div class="gbar" aria-hidden="true"><i class="fl-'+tone+'" style="width:'+w+'%"></i></div>';
+}
+
+/* ---------- Thang GPA ---------- */
+function scaleHtml(markers){
+  const top=CORE.topGp(state.grades);
+  const cl=state.classes.slice().sort((a,b)=>a.min-b.min).filter(c=>c.min>0&&c.min<top);
+  const cuts=[0].concat(cl.map(c=>c.min),[top]);
+  const names=['Dưới '+(cl[0]?cl[0].name.toLowerCase():'chuẩn')].concat(cl.map(c=>c.name));
+  const pal=['rose','butter','mint','sky','lilac'];
+  let bands='',ticks='',legendBands='';
+  const n=cuts.length-1;
+  for(let i=0;i<n;i++){
+    const w=(cuts[i+1]-cuts[i])/top*100;
+    const tone=pal[Math.min(4,i+Math.max(0,5-n))];
+    bands+='<i class="fl-'+tone+'" style="width:'+w+'%"></i>';
+    legendBands+='<span style="--c:var(--f-'+tone+')">'+esc(names[i])+'</span>';
+  }
+  cuts.forEach(c=>{ticks+='<span style="left:'+(c/top*100)+'%">'+String(Math.round(c*100)/100).replace('.',',')+'</span>';});
+  let mk='',leg='';
+  markers.forEach(m=>{
+    if(!Number.isFinite(m.value))return;
+    const p=Math.min(100,Math.max(0,m.value/top*100));
+    mk+='<span class="mk '+m.key+'" style="left:'+p+'%"><i></i></span>';
+    leg+='<span><span class="sw '+m.key+'"></span>'+esc(m.label)+' <b>'+f2(m.value)+'</b></span>';
+  });
+  return '<div class="scale" role="img" aria-label="Thang GPA chia theo xếp loại, kèm vị trí hiện tại, mục tiêu và dự kiến"><div class="bands">'+bands+'</div>'+mk+'<div class="ticks">'+ticks+'</div></div>'
+    +'<div class="legend">'+leg+'</div><div class="bandnames">'+legendBands+'</div>';
+}
+
+/* ---------- Khung chung ---------- */
+function logoSvg(size,id){
+  return '<svg viewBox="0 0 48 48" width="'+size+'" height="'+size+'" aria-hidden="true"><defs><linearGradient id="lg'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--logo-a)"/><stop offset=".55" style="stop-color:var(--logo-b)"/><stop offset="1" style="stop-color:var(--logo-c)"/></linearGradient></defs>'
+   +'<rect x="1.5" y="1.5" width="45" height="45" rx="17" fill="url(#lg'+id+')"/>'
+   +'<path d="M14.5 19.5v3.2q9.5 5 19 0v-3.2" fill="#fff" fill-opacity=".92"/>'
+   +'<path d="M6.5 15.5 24 8l17.5 7.5L24 23z" fill="#fff"/>'
+   +'<path d="M39 16.5v8" stroke="#FFD76A" stroke-width="2.2" stroke-linecap="round"/><circle cx="39" cy="27" r="2.4" fill="#FFD76A"/>'
+   +'<circle cx="18" cy="31" r="2.1" fill="#4A3F6B"/><circle cx="30" cy="31" r="2.1" fill="#4A3F6B"/>'
+   +'<path d="M21 34.6q3 2.8 6 0" fill="none" stroke="#4A3F6B" stroke-width="1.8" stroke-linecap="round"/>'
+   +'<ellipse cx="13.5" cy="34" rx="3" ry="1.9" fill="#FF8FB1" fill-opacity=".7"/><ellipse cx="34.5" cy="34" rx="3" ry="1.9" fill="#FF8FB1" fill-opacity=".7"/></svg>';
+}
+$('#logoSlot').innerHTML=logoSvg(46,'h');
+const ICONS={
+  'tong-quan':'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+  'muc-tieu':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+  'mo-phong':'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+  'lich-on':'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  'them':'<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>'
+};
+const TABS=[['tong-quan','Tổng quan','sky'],['muc-tieu','Mục tiêu môn','mint'],['mo-phong','Mô phỏng','lilac'],['lich-on','Lịch ôn thi','peach'],['them','Thêm','butter']];
+let current='tong-quan';
+function renderChrome(){
+  $('#tabs').innerHTML=TABS.map(t=>'<a class="tab'+(t[0]===current?' t-'+t[2]:'')+'" href="#'+t[0]+'"'+(t[0]===current?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[t[0]]+'</svg><span>'+t[1]+'</span></a>').join('');
+  $('#banner').innerHTML=state.sample?'<div class="banner"><span>Bạn đang xem dữ liệu mẫu. Hãy thay bằng số liệu của bạn.</span><button class="btn sm" type="button" data-act="blank">Dùng dữ liệu của tôi</button></div>':'';
+  $('#premLbl').textContent=isPremium()?'Premium':'Nâng cấp';
+}
+let toastT=null;
+function toast(msg){
+  const t=$('#toast');t.textContent=msg;t.hidden=false;
+  clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},2800);
+}
+function copyText(text,okMsg){
+  const fallback=()=>{
+    try{
+      const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();
+      toast(ok?okMsg:'Không sao chép được. Hãy chọn và sao chép thủ công.');
+    }catch(e){toast('Không sao chép được. Hãy chọn và sao chép thủ công.');}
+  };
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast(okMsg),fallback);}
+    else fallback();
+  }catch(e){fallback();}
+}
+function downloadText(name,text,type){
+  try{
+    const url=URL.createObjectURL(new Blob([text],{type:type}));
+    const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    toast('Đang tải '+name+'. Nếu không thấy, dùng nút Sao chép.');
+  }catch(e){toast('Không tải được. Hãy dùng nút Sao chép.');}
+}
+let gateNote='';
+function gate(feature){
+  gateNote=feature;toast('Tính năng này thuộc Premium');
+  if(location.hash==='#premium')mount('premium');else location.hash='#premium';
+}
+const hero=(tone,title,text)=>'<div class="hero t-'+tone+'"><h1>'+esc(title)+'</h1><p>'+esc(text)+'</p></div>';
+const V={};
+
+/* ---------- Tổng quan ---------- */
+V['tong-quan']={
+  render(){
+    const p=state.profile;
+    const goalOpts=state.classes.slice().sort((a,b)=>b.min-a.min).map(c=>'<option value="'+esc(c.name)+'"'+(p.goalKey===c.name?' selected':'')+'>'+esc(c.name)+' (từ '+f2(c.min)+')</option>').join('')
+      +'<option value="custom"'+(p.goalKey==='custom'?' selected':'')+'>Tự nhập (học bổng, điều kiện khác)</option>';
+    return hero('sky','Mục tiêu GPA của bạn là bao nhiêu?','Nhập 4 thông tin bên dưới, UniGPA cho bạn biết cần đạt bao nhiêu điểm để kịp mục tiêu.')
+      +'<div class="card c-sky"><div class="hd"><h2>Hồ sơ học tập</h2><span class="hint">GPA thang 4, xem trên cổng thông tin của trường</span></div>'
+      +'<div class="grid g4">'
+      +'<div class="f"><label for="p-done">Tín chỉ đã tích lũy</label><input id="p-done" inputmode="decimal" autocomplete="off" data-k="done" value="'+esc(p.done)+'" placeholder="Ví dụ 60"></div>'
+      +'<div class="f"><label for="p-total">Tổng tín chỉ chương trình</label><input id="p-total" inputmode="decimal" autocomplete="off" data-k="total" value="'+esc(p.total)+'" placeholder="Ví dụ 130"></div>'
+      +'<div class="f"><label for="p-gpa">GPA hiện tại</label><input id="p-gpa" inputmode="decimal" autocomplete="off" data-k="gpa" value="'+esc(p.gpa)+'" placeholder="Ví dụ 2,90"></div>'
+      +'<div class="f"><label for="p-goal">Mục tiêu</label><select id="p-goal" data-k="goalKey">'+goalOpts+'</select></div>'
+      +'</div>'
+      +'<div id="goalCustomBox" style="margin-top:12px;max-width:260px"'+(p.goalKey==='custom'?'':' hidden')+'><div class="f"><label for="p-gc">GPA mục tiêu của bạn</label><input id="p-gc" inputmode="decimal" autocomplete="off" data-k="goalCustom" value="'+esc(p.goalCustom)+'" placeholder="Ví dụ 3,30"></div></div>'
+      +'</div><div id="ov-out" class="stack"></div>';
+  },
+  refresh(){
+    const d=derive(),box=$('#ov-out');if(!box)return;
+    const gc=$('#goalCustomBox');if(gc)gc.hidden=state.profile.goalKey!=='custom';
+    if(d.empty){box.innerHTML='<div class="card empty-state">Nhập tín chỉ đã tích lũy, tổng tín chỉ và GPA hiện tại để xem kết quả.</div>';return;}
+    if(!d.ok){box.innerHTML='<div class="card c-rose"><div class="hd"><h2>Cần kiểm tra lại</h2></div><ul class="plain">'+d.errors.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul></div>';return;}
+    const v=verdict(d),pct=Math.min(100,Math.max(0,d.C/d.total*100));
+    const gap=d.T-d.G;
+    let html='<div class="card c-lilac"><div class="hd"><h2>Bạn đang ở đâu so với mục tiêu</h2>'+(v?'<span class="chip '+v.cls+'">'+esc(v.text)+'</span>':'')+'</div>'
+      +'<div class="grid g4">'
+      +'<div class="tile t-sky"><div class="k">GPA hiện tại</div><div class="v">'+f2(d.G)+'</div><div class="s">Xếp loại: '+esc(CORE.classify(d.G,state.classes))+'</div></div>'
+      +'<div class="tile t-lilac"><div class="k">GPA mục tiêu</div><div class="v">'+f2(d.T)+'</div><div class="s">'+(gap>0?'Còn thiếu '+f2(gap):'Bạn đã đạt mức này')+'</div></div>'
+      +'<div class="tile t-mint"><div class="k">Tiến độ tín chỉ</div><div class="v">'+f1(pct)+'%</div><div class="s">'+f1(d.C)+' / '+f1(d.total)+' tín chỉ, còn '+f1(Math.max(0,d.R))+'</div><div class="bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div></div>'
+      +(d.R>0?'<div class="tile t-peach"><div class="k">Trung bình cần giữ</div><div class="v">'+f2(d.Ar)+'</div><div class="s">trên '+f1(d.R)+' tín chỉ còn lại</div></div>':'<div class="tile t-peach"><div class="k">Tín chỉ còn lại</div><div class="v">0</div><div class="s">GPA không còn thay đổi</div></div>')
+      +'</div>'
+      +scaleHtml([{key:'cur',label:'Hiện tại',value:d.G},{key:'goal',label:'Mục tiêu',value:d.T}])
+      +'</div>';
+    if(d.R>0){
+      let text;
+      if(d.Ar>d.top+1e-9)text='Với '+f1(d.R)+' tín chỉ còn lại, GPA tối đa bạn có thể đạt là '+f2(d.max)+' (toàn điểm A). Mục tiêu '+f2(d.T)+' chưa thể đạt với chương trình hiện tại. Hãy cân nhắc mục tiêu thấp hơn.';
+      else if(d.Ar<=0)text='Dù các môn còn lại điểm thấp, GPA của bạn vẫn không xuống dưới mục tiêu. Hãy giữ điểm ổn định.';
+      else text='Để đạt GPA '+f2(d.T)+' khi hoàn thành chương trình, bạn cần duy trì trung bình khoảng '+f2(d.Ar)+' ở '+f1(d.R)+' tín chỉ còn lại, tức mức điểm chữ '+CORE.between(Math.min(d.Ar,d.top),state.grades)+'. GPA tối đa có thể đạt là '+f2(d.max)+' và thấp nhất là '+f2(d.min)+'.';
+      html+='<div class="card c-peach"><div class="hd"><h2>Ý nghĩa với bạn</h2></div><p style="max-width:68ch">'+esc(text)+'</p><div class="row" style="margin-top:14px"><a class="btn" href="#muc-tieu">Chia điểm cho từng môn</a><a class="btn ghost" href="#mo-phong">Thử mô phỏng</a></div></div>';
+    }
+    box.innerHTML=html;
+  }
+};
+
+/* ---------- Mục tiêu môn ---------- */
+function resHtml(a){
+  return a?gradeBlock(a.grade):'<span class="sub">Nhập tín chỉ để tính</span>';
+}
+function courseRowHtml(c,res){
+  const opts=[[1,'1 · Rất dễ'],[2,'2 · Dễ'],[3,'3 · Vừa'],[4,'4 · Khó'],[5,'5 · Rất khó']].map(o=>'<option value="'+o[0]+'"'+(Number(c.diff)===o[0]?' selected':'')+'>'+o[1]+'</option>').join('');
+  return '<div class="course" data-row="'+c.id+'">'
+    +'<div class="f name"><label for="n-'+c.id+'">Môn học</label><input id="n-'+c.id+'" data-c="'+c.id+'" data-f="name" value="'+esc(c.name)+'" placeholder="Tên môn" autocomplete="off"></div>'
+    +'<div class="f"><label for="cr-'+c.id+'">Tín chỉ</label><input id="cr-'+c.id+'" inputmode="numeric" data-c="'+c.id+'" data-f="credits" value="'+esc(c.credits)+'" autocomplete="off"></div>'
+    +'<div class="f"><label for="df-'+c.id+'">Độ khó (tự đánh giá)</label><select id="df-'+c.id+'" data-c="'+c.id+'" data-f="diff">'+opts+'</select></div>'
+    +'<div class="f"><label for="ex-'+c.id+'">Ngày thi</label><input id="ex-'+c.id+'" type="date" data-c="'+c.id+'" data-f="exam" value="'+esc(c.exam)+'"></div>'
+    +'<div class="res" id="res-'+c.id+'">'+res+'</div>'
+    +'<button class="icon-btn exdel" type="button" data-act="del-course" data-id="'+c.id+'" aria-label="Xóa môn '+esc(c.name||'chưa đặt tên')+'" title="Xóa môn">×</button>'
+    +'</div>';
+}
+V['muc-tieu']={
+  render(){
+    const info=targetsInfo();
+    return hero('mint','Điểm cần đạt cho từng môn','Môn khó có mục tiêu thấp hơn, môn dễ cao hơn, tổng vẫn đủ để kịp mục tiêu GPA.')
+      +'<div class="card c-mint"><div class="hd"><h2>Cách tính</h2></div>'
+      +'<div class="seg" role="group" aria-label="Cách tính mục tiêu"><button type="button" data-act="mode" data-mode="steady" aria-pressed="'+(state.mode==='steady')+'">Duy trì đều mọi kỳ</button><button type="button" data-act="mode" data-mode="focus" aria-pressed="'+(state.mode==='focus')+'">Dồn hết vào kỳ tới</button></div>'
+      +'<p class="hint" id="modeHint" style="margin-top:10px;max-width:70ch"></p><div id="tg-sum" style="margin-top:12px"></div></div>'
+      +'<div class="card c-sky"><div class="hd"><h2>Các môn kỳ tới</h2><button class="btn sm" type="button" data-act="add-course">+ Thêm môn</button></div><div id="courseList">'
+      +(state.courses.length?state.courses.map((c,i)=>courseRowHtml(c,resHtml(info.alloc[i]))).join(''):'<div class="empty-state">Chưa có môn nào. Bấm "Thêm môn" để bắt đầu.</div>')
+      +'</div><p class="hint" style="margin-top:10px">Bản miễn phí nhập tối đa '+FREE_COURSES+' môn mỗi kỳ.</p></div>';
+  },
+  refresh(){
+    const info=targetsInfo();
+    state.courses.forEach((c,i)=>{const el=$('#res-'+c.id);if(el)el.innerHTML=resHtml(info.alloc[i]);});
+    const hint=$('#modeHint');
+    if(hint)hint.textContent=state.mode==='steady'?'Giả định mỗi kỳ sau bạn giữ cùng mức trung bình, nên mục tiêu kỳ tới bằng mức trung bình cần giữ trên tất cả tín chỉ còn lại.':'Giả định bạn muốn đạt mục tiêu ngay sau kỳ tới. Mức điểm cần đạt thường cao hơn nhiều.';
+    const box=$('#tg-sum');if(!box)return;
+    const d=info.d;
+    if(d.empty){box.innerHTML='<span class="chip warn">Hãy nhập hồ sơ ở tab Tổng quan trước.</span>';return;}
+    if(!d.ok){box.innerHTML='<span class="chip bad wrap-t">'+esc(d.errors[0])+'</span>';return;}
+    if(state.mode==='steady'&&!(d.R>0)){box.innerHTML='<span class="chip">Bạn đã đủ tín chỉ chương trình.</span>';return;}
+    if(!(info.n>0)){box.innerHTML='<span class="chip warn">Nhập số tín chỉ cho các môn kỳ tới.</span>';return;}
+    const list=[];info.alloc.forEach((a,i)=>{if(a)list.push({cr:info.cs[i].credits,gp:a.grade.gp});});
+    const tg=CORE.termGpa(list),cum=CORE.cumulative(d.G,d.C,list);
+    let h='<div class="grid g4"><div class="tile t-sky"><div class="k">Trung bình cần đạt</div><div class="v">'+f2(info.A)+'</div><div class="s">'+(info.infeasible?'Vượt thang điểm':'Mức điểm chữ '+esc(CORE.between(info.A,state.grades)))+'</div></div>'
+      +'<div class="tile t-mint"><div class="k">GPA kỳ tới nếu đạt đúng</div><div class="v">'+f2(tg)+'</div><div class="s">'+f1(info.n)+' tín chỉ</div></div>'
+      +'<div class="tile t-lilac"><div class="k">GPA tích lũy dự kiến</div><div class="v">'+f2(cum)+'</div><div class="s">'+esc(CORE.classify(cum,state.classes))+'</div></div>'
+      +'<div class="tile t-peach"><div class="k">Mục tiêu</div><div class="v">'+f2(d.T)+'</div><div class="s">'+(cum>=d.T-1e-9?'Đạt trong phạm vi kỳ này':'Còn thiếu '+f2(d.T-cum)+' sau kỳ này')+'</div></div></div>';
+    if(info.infeasible)h+='<p style="margin-top:12px"><span class="chip bad wrap-t">Mục tiêu vượt mức tối đa nếu chỉ tính kỳ này. Điểm hiển thị là mức cao nhất có thể (toàn điểm A).</span></p>';
+    h+='<p class="hint" style="margin-top:10px">Điểm chữ được làm tròn lên mức gần nhất, nên GPA dự kiến có thể cao hơn mục tiêu một chút.</p>';
+    box.innerHTML=h;
+  }
+};
+
+/* ---------- Mô phỏng ---------- */
+function ensureWhat(info){
+  const g=CORE.sortGrades(state.grades);
+  const def=Math.max(0,g.findIndex(x=>x.gp>=3));
+  state.courses.forEach((c,i)=>{
+    if(!state.what[c.id]){
+      const a=info.alloc[i];
+      const gi=a?g.findIndex(x=>x.l===a.grade.l):def;
+      state.what[c.id]={gi:gi>=0?gi:def,cr:info.cs[i].credits};
+    }
+    state.what[c.id].gi=Math.min(g.length-1,Math.max(0,state.what[c.id].gi));
+  });
+}
+function simRowHtml(c,w){
+  const g=CORE.sortGrades(state.grades),x=g[w.gi];
+  return '<div class="sim-row"><div class="nm">'+esc((c.name||'').trim()||'Môn chưa đặt tên')+'</div>'
+    +'<div class="stp" role="group" aria-label="Tín chỉ"><button type="button" data-act="cr-" data-id="'+c.id+'" aria-label="Giảm tín chỉ">−</button><output id="scr-'+c.id+'">'+f1(w.cr)+'</output><button type="button" data-act="cr+" data-id="'+c.id+'" aria-label="Tăng tín chỉ">+</button><span class="hint">TC</span></div>'
+    +'<input type="range" id="sl-'+c.id+'" min="0" max="'+(g.length-1)+'" step="1" value="'+w.gi+'" data-w="'+c.id+'" style="accent-color:var(--f-'+toneFor(x.gp)+')" aria-label="Điểm chữ môn '+esc(c.name||'chưa đặt tên')+'">'
+    +'<div class="gv" id="gv-'+c.id+'">'+gradeBlock(x)+'</div></div>';
+}
+function updateSimRow(id){
+  const g=CORE.sortGrades(state.grades),w=state.what[id],x=g[w.gi];
+  const el=$('#gv-'+id);if(el)el.innerHTML=gradeBlock(x);
+  const cr=$('#scr-'+id);if(cr)cr.textContent=f1(w.cr);
+  const sl=$('#sl-'+id);if(sl)sl.style.accentColor='var(--f-'+toneFor(x.gp)+')';
+}
+V['mo-phong']={
+  render(){
+    const info=targetsInfo();ensureWhat(info);
+    return hero('lilac','Mô phỏng','Kéo thanh trượt đổi điểm hoặc số tín chỉ của từng môn, GPA dự kiến cập nhật ngay.')
+      +'<div class="card c-lilac" id="sim-out"></div>'
+      +'<div class="card c-sky"><div class="hd"><h2>Điểm từng môn</h2><div class="row"><button class="btn ghost sm" type="button" data-act="what-goal">Theo mục tiêu</button><button class="btn ghost sm" type="button" data-act="what-all" data-l="A">Tất cả A</button><button class="btn ghost sm" type="button" data-act="what-all" data-l="B">Tất cả B</button></div></div>'
+      +'<div id="simList">'+(state.courses.length?state.courses.map(c=>simRowHtml(c,state.what[c.id])).join(''):'<div class="empty-state">Thêm môn ở tab Mục tiêu môn để mô phỏng.</div>')+'</div></div>';
+  },
+  refresh(){
+    const d=derive(),box=$('#sim-out');if(!box)return;
+    const g=CORE.sortGrades(state.grades);
+    if(d.empty||!d.ok){box.innerHTML='<div class="empty-state">Hãy nhập hồ sơ hợp lệ ở tab Tổng quan để xem GPA dự kiến.</div>';return;}
+    const list=state.courses.map(c=>{const w=state.what[c.id];return {cr:w?w.cr:0,gp:w?g[w.gi].gp:0};}).filter(x=>x.cr>0);
+    const tg=CORE.termGpa(list),cum=CORE.cumulative(d.G,d.C,list);
+    const gap=d.T-cum,ok=Number.isFinite(cum)&&cum>=d.T-1e-9;
+    box.innerHTML='<div class="hd"><h2>Kết quả mô phỏng</h2><span class="chip '+(ok?'ok':'warn')+'">'+(ok?'Đạt mục tiêu':'Chưa đạt, thiếu '+f2(gap))+'</span></div>'
+      +'<div class="grid g4"><div class="tile t-sky"><div class="k">GPA kỳ tới</div><div class="v">'+f2(tg)+'</div><div class="s">'+f1(list.reduce((s,x)=>s+x.cr,0))+' tín chỉ</div></div>'
+      +'<div class="tile t-mint"><div class="k">GPA tích lũy dự kiến</div><div class="v">'+f2(cum)+'</div><div class="s">'+esc(Number.isFinite(cum)?CORE.classify(cum,state.classes):'–')+'</div></div>'
+      +'<div class="tile t-butter"><div class="k">Thay đổi so với hiện tại</div><div class="v">'+(Number.isFinite(cum)?((cum-d.G>=0?'+':'−')+f2(Math.abs(cum-d.G))):'–')+'</div><div class="s">Hiện tại '+f2(d.G)+'</div></div>'
+      +'<div class="tile t-lilac"><div class="k">Mục tiêu</div><div class="v">'+f2(d.T)+'</div><div class="s">'+esc(state.profile.goalKey==='custom'?'Tự nhập':state.profile.goalKey)+'</div></div></div>'
+      +scaleHtml([{key:'cur',label:'Hiện tại',value:d.G},{key:'goal',label:'Mục tiêu',value:d.T},{key:'proj',label:'Dự kiến',value:cum}]);
+  }
+};
+
+/* ---------- Lịch ôn thi ---------- */
+V['lich-on']={
+  render(){
+    const pl=state.plan;
+    const hopts=[];for(let h=1;h<=10;h+=0.5)hopts.push('<option value="'+h+'"'+(Number(pl.hours)===h?' selected':'')+'>'+f1(h)+' giờ</option>');
+    const days=[1,2,3,4,5,6,0].map(k=>'<label><input type="checkbox" data-off="'+k+'"'+(pl.off.indexOf(k)>=0?' checked':'')+' aria-label="Nghỉ '+DOW[k]+'"><span>'+DOW[k]+'</span></label>').join('');
+    return hero('peach','Lịch ôn thi','Giờ ôn chia theo tín chỉ, độ khó và mục tiêu điểm từng môn, xếp lùi từ ngày thi.')
+      +'<div class="card c-peach"><div class="hd"><h2>Thiết lập</h2></div><div class="grid g2" style="align-items:end">'
+      +'<div class="f"><label for="pl-start">Bắt đầu ôn từ ngày</label><input id="pl-start" type="date" data-p="start" value="'+esc(pl.start)+'"></div>'
+      +'<div class="f"><label for="pl-hours">Số giờ học mỗi ngày</label><select id="pl-hours" data-p="hours">'+hopts.join('')+'</select></div>'
+      +'</div><div style="margin-top:14px"><div class="lbl" id="offLbl">Ngày nghỉ trong tuần</div><div class="days" role="group" aria-labelledby="offLbl" style="margin-top:6px">'+days+'</div><p class="hint" style="margin-top:8px">Ngày có môn thi chỉ xếp một nửa số giờ. Ngày thi của môn nào thì không xếp học môn đó.</p></div></div>'
+      +'<div id="sch-out" class="stack"></div>';
+  },
+  refresh(){
+    const box=$('#sch-out');if(!box)return;
+    const info=targetsInfo();
+    const sch=CORE.buildSchedule({
+      courses:info.cs.map((c,i)=>({name:c.name,credits:c.credits,diff:c.diff,exam:c.exam,target:info.alloc[i]?info.alloc[i].grade.gp:3})),
+      startISO:state.plan.start,hours:Number(state.plan.hours),off:state.plan.off
+    });
+    if(!sch.days.length){box.innerHTML='<div class="card empty-state">'+esc(sch.warnings[0]||'Chưa có lịch.')+'</div>';return;}
+    const noExam=info.cs.filter(c=>!c.exam&&c.credits>0);
+    let html='';
+    if(sch.warnings.length||noExam.length){
+      html+='<div class="card c-butter"><div class="hd"><h2>Lưu ý</h2></div><ul class="plain">'+sch.warnings.map(w=>'<li>'+esc(w)+'</li>').join('')+(noExam.length?'<li>Chưa có ngày thi: '+noExam.map(c=>esc(c.name)).join(', ')+'. Các môn này chưa được xếp lịch.</li>':'')+'</ul></div>';
+    }
+    html+='<div class="card c-lilac"><div class="hd"><h2>Phân bổ giờ ôn</h2></div><div class="tw"><table><thead><tr><th>Môn</th><th>Ngày thi</th><th>Giờ kế hoạch</th><th>Giờ đã xếp</th></tr></thead><tbody>'
+      +sch.summary.map(s=>'<tr><td><span class="dot" style="--h:'+HUES[s.i%HUES.length]+'"></span>'+esc(s.name)+'</td><td>'+esc(s.exISO.split('-').reverse().join('/'))+'</td><td>'+f1(s.need)+'</td><td>'+f1(s.got)+'</td></tr>').join('')
+      +'</tbody></table></div></div>';
+    const prem=isPremium();
+    html+='<div class="card c-sky"><div class="hd"><h2>Lịch theo tuần</h2><div class="row"><button class="btn sm'+(prem?'':' lock')+'" type="button" data-act="ics-dl">'+(prem?'Tải file .ics':'Tải file .ics · Premium')+'</button><button class="btn ghost sm" type="button" data-act="ics-copy">'+(prem?'Sao chép .ics':'Sao chép .ics · Premium')+'</button></div></div>';
+    const first=sch.days[0].date;
+    const monday=CORE.addDays(first,-((first.getDay()+6)%7));
+    const lastD=sch.days[sch.days.length-1].date;
+    const map={};sch.days.forEach(x=>{map[x.iso]=x;});
+    const todayISO=today();
+    for(let w=monday;w<=lastD;w=CORE.addDays(w,7)){
+      html+='<div class="wk">Tuần '+String(w.getDate()).padStart(2,'0')+'/'+String(w.getMonth()+1).padStart(2,'0')+'</div><div class="week">';
+      for(let k=0;k<7;k++){
+        const dd=CORE.addDays(w,k),iso=CORE.fmtISO(dd),day=map[iso];
+        const label=DOW[dd.getDay()]+' '+String(dd.getDate()).padStart(2,'0')+'/'+String(dd.getMonth()+1).padStart(2,'0');
+        if(!day){html+='<div class="cell out"><div class="dt">'+label+'</div></div>';continue;}
+        const blocks=day.blocks.map(b=>'<div class="blk" style="--h:'+HUES[b.i%HUES.length]+'">'+esc(info.cs[b.i].name)+' · '+f1(b.hours)+' giờ</div>').join('');
+        const ex=day.exams.map(i=>'<div class="blk exam">THI: '+esc(info.cs[i].name)+'</div>').join('');
+        html+='<div class="cell'+(day.off?' off':'')+(!blocks&&!ex?' empty':'')+(iso===todayISO?' today':'')+'"><div class="dt">'+label+(day.off?' · nghỉ':'')+'</div>'+ex+blocks+'</div>';
+      }
+      html+='</div>';
+    }
+    html+='</div>';
+    box.innerHTML=html;
+    box._sch=sch;
+  }
+};
+
+/* ---------- Thêm: đánh giá, thang điểm, sao lưu ---------- */
+const STAR_LBL=['Chọn số sao','Rất tệ','Chưa tốt','Tạm được','Tốt','Rất tốt'];
+const starSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg>';
+V['them']={
+  render(){
+    const g=state.grades,rv=state.review;
+    const gr=g.map((x,i)=>'<tr><td><input aria-label="Điểm chữ" data-g="'+i+'" data-f="l" value="'+esc(x.l)+'" style="max-width:80px"></td><td><input aria-label="Điểm thang 10 tối thiểu" inputmode="decimal" data-g="'+i+'" data-f="min10" value="'+esc(String(x.min10).replace('.',','))+'" style="max-width:100px"></td><td><input aria-label="Điểm thang 4" inputmode="decimal" data-g="'+i+'" data-f="gp" value="'+esc(String(x.gp).replace('.',','))+'" style="max-width:100px"></td></tr>').join('');
+    const cl=state.classes.map((x,i)=>'<tr><td><input aria-label="Tên xếp loại" data-cl="'+i+'" data-f="name" value="'+esc(x.name)+'"></td><td><input aria-label="GPA tối thiểu" inputmode="decimal" data-cl="'+i+'" data-f="min" value="'+esc(String(x.min).replace('.',','))+'" style="max-width:100px"></td></tr>').join('');
+    const stars=[1,2,3,4,5].map(n=>'<button type="button" class="star'+(rv.stars>=n?' on':'')+'" role="radio" aria-checked="'+(rv.stars===n)+'" aria-label="'+n+' sao" data-act="star" data-n="'+n+'">'+starSvg+'</button>').join('');
+    return '<div class="card c-butter"><div class="hd"><h2>Đánh giá UniGPA</h2></div>'
+      +'<div class="lbl" id="rvLbl">Bạn chấm bao nhiêu sao?</div>'
+      +'<div class="stars" role="radiogroup" aria-labelledby="rvLbl" style="margin-top:6px">'+stars+'</div>'
+      +'<p class="hint" id="starLbl" style="margin-top:2px">'+STAR_LBL[rv.stars]+'</p>'
+      +'<div class="f" style="margin-top:12px"><label for="rv-msg">Tin nhắn góp ý</label><textarea id="rv-msg" data-rvm="1" rows="3" placeholder="Bạn thấy tính năng nào hữu ích, điều gì chưa ổn?">'+esc(rv.msg)+'</textarea></div>'
+      +'<div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="rv-save" id="rvSave">'+(rv.saved?'Cập nhật đánh giá':'Gửi đánh giá')+'</button>'+(FEEDBACK_FORM_URL?'<a class="btn ghost" href="'+esc(FEEDBACK_FORM_URL)+'" target="_blank" rel="noopener">Mở form đánh giá</a>':'')+'</div>'
+      +'<p class="hint" id="rvMsg" style="margin-top:10px">'+(rv.saved?'Đã lưu đánh giá của bạn trên thiết bị này. Cảm ơn bạn!':'Đánh giá được lưu trên thiết bị của bạn.')+'</p></div>'
+      +'<div class="card c-sky"><div class="hd"><h2>Thang điểm</h2><button class="btn ghost sm" type="button" data-act="reset-grades">Khôi phục mặc định</button></div>'
+      +'<p class="hint" style="margin-bottom:10px;max-width:70ch">Giá trị mặc định là bảng quy đổi phổ biến ở các trường đại học Việt Nam. Hãy đối chiếu với quy chế của trường bạn và sửa nếu khác.</p>'
+      +'<div class="tw"><table><thead><tr><th>Điểm chữ</th><th>Từ điểm (thang 10)</th><th>Điểm thang 4</th></tr></thead><tbody>'+gr+'</tbody></table></div>'
+      +'<h3 style="margin-top:18px">Xếp loại tốt nghiệp</h3><div class="tw"><table><thead><tr><th>Xếp loại</th><th>GPA từ</th></tr></thead><tbody>'+cl+'</tbody></table></div></div>'
+      +'<div class="card c-mint"><div class="hd"><h2>Sao lưu và chuyển máy</h2></div><p class="hint" style="margin-bottom:10px">Dữ liệu nằm trong trình duyệt của bạn. Sao chép đoạn mã dưới đây để lưu lại, hoặc dán vào máy khác để chuyển dữ liệu.</p>'
+      +'<div class="f"><label for="bk-out">Dữ liệu của bạn</label><textarea id="bk-out" readonly rows="3"></textarea></div>'
+      +'<div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-act="bk-copy">Sao chép</button><button class="btn ghost sm" type="button" data-act="bk-dl">Tải file</button></div>'
+      +'<div class="f" style="margin-top:14px"><label for="bk-in">Dán dữ liệu để nhập</label><textarea id="bk-in" rows="3" placeholder="Dán đoạn mã đã sao chép vào đây"></textarea></div>'
+      +'<div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-act="bk-import">Nhập dữ liệu</button><span class="hint" id="bk-msg"></span></div></div>'
+      +'<div class="card c-lilac"><div class="hd"><h2>Dữ liệu và quyền riêng tư</h2></div>'
+      +'<ul class="plain"><li>Mọi số liệu bạn nhập chỉ lưu trong trình duyệt của bạn. UniGPA không gửi dữ liệu về máy chủ.</li><li>Kết quả chỉ mang tính tham khảo, không thay thế quy chế và điểm chính thức của nhà trường.</li><li>UniGPA do nhóm sinh viên thực hiện cho học phần Khởi nghiệp và Đổi mới sáng tạo.</li></ul>'
+      +'<div class="row" style="margin-top:14px"><button class="btn ghost sm" type="button" data-act="blank">Bắt đầu với dữ liệu trống</button><button class="btn ghost sm" type="button" data-act="sample">Nạp lại dữ liệu mẫu</button><button class="btn danger sm" type="button" data-act="wipe">Xóa toàn bộ dữ liệu</button></div></div>'
+      ;
+  },
+  refresh(){const o=$('#bk-out');if(o)o.value=JSON.stringify(state);}
+};
+
+/* ---------- Premium ---------- */
+V['premium']={
+  render(){
+    const pr=state.premium,note=gateNote;gateNote='';
+    const plans=PLANS.map(p=>'<button type="button" class="plan t-'+p.tone+'" data-act="plan" data-plan="'+p.id+'" aria-pressed="'+(pr.plan===p.id)+'">'+(p.best?'<span class="ribbon">Phù hợp nhất với sinh viên</span>':'')+'<span class="pn">'+esc(p.name)+'</span><span class="pp">'+vnd(p.price)+'<small> / '+esc(p.per)+'</small></span><span class="pd">'+esc(p.note)+'</span></button>').join('');
+    const rows=[['Theo dõi tiến độ và thang GPA','Có','Có'],['Chia điểm mục tiêu theo môn','Tối đa '+FREE_COURSES+' môn mỗi kỳ','Không giới hạn số môn'],['Mô phỏng','Có','Có'],['Lịch ôn thi trên web','Có','Có'],['Xuất lịch sang Google Calendar (.ics)','Không','Có'],['Lưu nhiều học kỳ, so sánh kịch bản','Không','Sắp có'],['Nhắc lịch ôn thi qua email','Không','Sắp có']];
+    const cls=t=>t==='Không'?'no':(t==='Sắp có'?'soon':'yes');
+    const table=rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="'+(r[1]==='Không'?'no':'')+'">'+esc(r[1])+'</td><td class="'+cls(r[2])+'">'+esc(r[2])+'</td></tr>').join('');
+    let status;
+    if(isPremium())status='<span class="chip ok">Đang dùng thử Premium, còn '+daysLeft()+' ngày</span>';
+    else if(pr.trialUsed)status='<span class="chip warn">Bạn đã dùng hết '+TRIAL_DAYS+' ngày dùng thử</span>';
+    else status='';
+    const chosen=PLANS.find(p=>p.id===pr.plan)||PLANS[1];
+    return '<div class="hero prem"><h1>UniGPA Premium</h1><p>Mở khóa không giới hạn số môn và xuất lịch ôn thi sang Google Calendar. Giá dưới đây là giá đề xuất dành cho sinh viên.</p></div>'
+      +(note?'<div class="card c-peach"><span class="chip warn wrap-t">Bạn vừa chạm vào tính năng Premium: '+esc(note)+'</span></div>':'')
+      +'<div class="card c-lilac"><div class="hd"><h2>Chọn gói</h2><span class="hint">Giá đang được khảo sát, chưa mở thanh toán thật</span></div><div class="plans" role="group" aria-label="Chọn gói Premium">'+plans+'</div></div>'
+      +'<div class="card c-mint"><div class="hd"><h2>Bản miễn phí và Premium</h2></div><div class="tw"><table><thead><tr><th>Tính năng</th><th>Miễn phí</th><th>Premium</th></tr></thead><tbody>'+table+'</tbody></table></div></div>'
+      +'<div class="card c-sky"><div class="hd"><h2>Bắt đầu</h2>'+status+'</div>'
+      +'<p style="max-width:68ch">Thanh toán chưa mở. Bạn có thể dùng thử đầy đủ '+TRIAL_DAYS+' ngày ngay bây giờ, và đăng ký danh sách chờ cho '+esc(chosen.name.toLowerCase())+'.</p>'
+      +'<div class="row" style="margin-top:14px">'
+      +(pr.trialUsed?'':'<button class="btn" type="button" data-act="trial">Dùng thử Premium '+TRIAL_DAYS+' ngày</button>')
+      +'<button class="btn ghost" type="button" data-act="join">'+(pr.joined?'Đã đăng ký danh sách chờ ('+esc(chosen.name.toLowerCase())+')':'Đăng ký danh sách chờ')+'</button>'
+      +(WAITLIST_FORM_URL?'<a class="btn ghost" href="'+esc(WAITLIST_FORM_URL)+'" target="_blank" rel="noopener">Mở form đăng ký</a>':'')
+      +'</div></div>';
+  },
+  refresh(){}
+};
+
+/* ---------- Điều hướng ---------- */
+function mount(tab){
+  if(!V[tab])tab='tong-quan';
+  current=tab;
+  renderChrome();
+  $('#app').innerHTML=V[tab].render();
+  V[tab].refresh();
+}
+function route(){
+  const h=(location.hash||'').replace('#','');
+  mount(V[h]?h:'tong-quan');
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- Sự kiện ---------- */
+const app=$('#app');
+function refresh(){V[current].refresh();}
+app.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.k){
+    state.profile[t.dataset.k]=t.value;
+    if(t.dataset.k==='goalKey'&&t.value==='custom'&&!String(state.profile.goalCustom).trim()){
+      state.profile.goalCustom='3,20';
+      const gcIn=$('#p-gc');if(gcIn)gcIn.value=state.profile.goalCustom;
+    }
+    save();refresh();return;
+  }
+  if(t.dataset.c){
+    const c=state.courses.find(x=>x.id===t.dataset.c);if(!c)return;
+    c[t.dataset.f]=t.dataset.f==='diff'?Number(t.value):t.value;
+    save();refresh();return;
+  }
+  if(t.dataset.w){
+    const w=state.what[t.dataset.w];if(!w)return;
+    w.gi=Number(t.value);save();updateSimRow(t.dataset.w);refresh();return;
+  }
+  if(t.dataset.p){state.plan[t.dataset.p]=t.dataset.p==='hours'?Number(t.value):t.value;save();refresh();return;}
+  if(t.dataset.off!=null){
+    const k=Number(t.dataset.off),set=new Set(state.plan.off);
+    if(t.checked)set.add(k);else set.delete(k);
+    state.plan.off=Array.from(set);save();refresh();return;
+  }
+  if(t.dataset.g!=null){
+    const g=state.grades[Number(t.dataset.g)];if(!g)return;
+    if(t.dataset.f==='l')g.l=t.value.trim()||g.l;
+    else{const n=num(t.value,NaN);if(Number.isFinite(n)&&n>=0)g[t.dataset.f]=n;}
+    state.what={};save();$('#bk-out').value=JSON.stringify(state);return;
+  }
+  if(t.dataset.cl!=null){
+    const c=state.classes[Number(t.dataset.cl)];if(!c)return;
+    if(t.dataset.f==='name')c.name=t.value.trim()||c.name;
+    else{const n=num(t.value,NaN);if(Number.isFinite(n)&&n>=0)c.min=n;}
+    save();$('#bk-out').value=JSON.stringify(state);return;
+  }
+  if(t.dataset.rvm){state.review.msg=t.value;state.review.saved=false;save();const b=$('#rvSave');if(b)b.textContent='Gửi đánh giá';return;}
+});
+function setStars(n){
+  state.review.stars=n;state.review.saved=false;save();
+  document.querySelectorAll('.star').forEach((s,i)=>{s.classList.toggle('on',i<n);s.setAttribute('aria-checked',String(i+1===n));});
+  const l=$('#starLbl');if(l)l.textContent=STAR_LBL[n];
+  const b=$('#rvSave');if(b)b.textContent='Gửi đánh giá';
+}
+let wipeArmed=false;
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const act=b.dataset.act,id=b.dataset.id;
+  if(act==='mode'){state.mode=b.dataset.mode;save();mount(current);return;}
+  if(act==='add-course'){
+    if(!isPremium()&&state.courses.length>=FREE_COURSES){gate('Thêm hơn '+FREE_COURSES+' môn mỗi kỳ');return;}
+    state.courses.push({id:uid(),name:'',credits:'3',diff:3,exam:''});save();mount(current);
+    const last=state.courses[state.courses.length-1];const el=$('#n-'+last.id);if(el)el.focus();return;
+  }
+  if(act==='del-course'){state.courses=state.courses.filter(c=>c.id!==id);delete state.what[id];save();mount(current);return;}
+  if(act==='cr-'||act==='cr+'){
+    const w=state.what[id];if(!w)return;
+    w.cr=Math.max(0,Math.min(12,w.cr+(act==='cr+'?1:-1)));save();updateSimRow(id);refresh();return;
+  }
+  if(act==='what-goal'){state.what={};save();mount(current);return;}
+  if(act==='what-all'){
+    const g=CORE.sortGrades(state.grades);const gi=Math.max(0,g.findIndex(x=>x.l===b.dataset.l));
+    state.courses.forEach(c=>{if(state.what[c.id])state.what[c.id].gi=gi;});save();mount(current);return;
+  }
+  if(act==='ics-dl'||act==='ics-copy'){
+    if(!isPremium()){gate('Xuất lịch .ics');return;}
+    const box=$('#sch-out');const sch=box&&box._sch;if(!sch)return;
+    const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+    const ics=CORE.toICS(sch,courseData(),stamp);
+    if(act==='ics-dl')downloadText('unigpa-lich-on-thi.ics',ics,'text/calendar');
+    else copyText(ics,'Đã sao chép nội dung lịch .ics');
+    return;
+  }
+  if(act==='star'){setStars(Number(b.dataset.n));return;}
+  if(act==='rv-save'){
+    if(!state.review.stars){toast('Hãy chọn số sao trước khi gửi');return;}
+    state.review.saved=true;save();
+    b.textContent='Cập nhật đánh giá';
+    const m=$('#rvMsg');if(m)m.textContent='Đã lưu đánh giá của bạn trên thiết bị này. Cảm ơn bạn!';
+    toast('Đã lưu đánh giá');return;
+  }
+  if(act==='plan'){state.premium.plan=b.dataset.plan;save();mount('premium');return;}
+  if(act==='trial'){
+    if(state.premium.trialUsed){toast('Bạn đã dùng thử rồi');return;}
+    state.premium.trialUsed=true;state.premium.trialUntil=Date.now()+TRIAL_DAYS*864e5;save();
+    mount('premium');toast('Đã bật dùng thử Premium '+TRIAL_DAYS+' ngày');return;
+  }
+  if(act==='join'){state.premium.joined=true;save();mount('premium');toast('Đã ghi nhận bạn vào danh sách chờ');return;}
+  if(act==='reset-grades'){state.grades=JSON.parse(JSON.stringify(CORE.DEFAULT_GRADES));state.classes=JSON.parse(JSON.stringify(CORE.DEFAULT_CLASSES));state.what={};save();mount(current);toast('Đã khôi phục thang điểm mặc định');return;}
+  if(act==='bk-copy'){copyText(JSON.stringify(state),'Đã sao chép dữ liệu');return;}
+  if(act==='bk-dl'){downloadText('unigpa-du-lieu.json',JSON.stringify(state),'application/json');return;}
+  if(act==='bk-import'){
+    const msg=$('#bk-msg');
+    try{
+      const o=JSON.parse($('#bk-in').value);
+      if(!o||o.v!==1||!o.profile||!Array.isArray(o.courses))throw new Error('x');
+      state=normalize(o);save();mount(current);toast('Đã nhập dữ liệu');
+    }catch(err){if(msg)msg.textContent='Dữ liệu không hợp lệ. Hãy dán đúng đoạn mã đã sao chép.';}
+    return;
+  }
+  if(act==='blank'){state=blankState();save();if(location.hash==='#tong-quan')mount('tong-quan');else location.hash='#tong-quan';return;}
+  if(act==='sample'){state=sampleState();save();mount(current);toast('Đã nạp dữ liệu mẫu');return;}
+  if(act==='wipe'){
+    if(!wipeArmed){wipeArmed=true;b.textContent='Bấm lần nữa để xóa hẳn';setTimeout(()=>{wipeArmed=false;if(b.isConnected)b.textContent='Xóa toàn bộ dữ liệu';},4000);return;}
+    wipeArmed=false;try{localStorage.removeItem(KEY);}catch(err){}
+    state=blankState();mount(current);toast('Đã xóa toàn bộ dữ liệu');return;
+  }
+});
+// Nút "Dùng dữ liệu của tôi" nằm ở banner ngoài #app.
+$('#banner').addEventListener('click',e=>{
+  if(e.target.closest('[data-act="blank"]')){state=blankState();save();if(location.hash==='#tong-quan')mount('tong-quan');else location.hash='#tong-quan';}
+});
+
+/* ---------- Giao diện sáng/tối ---------- */
+function applyTheme(t){
+  const r=document.documentElement;
+  if(t==='light'||t==='dark')r.setAttribute('data-theme',t);else r.removeAttribute('data-theme');
+}
+(function(){
+  let t='';try{t=localStorage.getItem(THEME_KEY)||'';}catch(e){}
+  applyTheme(t);
+  $('#themeBtn').addEventListener('click',()=>{
+    const r=document.documentElement;
+    const isDark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&window.matchMedia('(prefers-color-scheme:dark)').matches);
+    const next=isDark?'light':'dark';
+    applyTheme(next);try{localStorage.setItem(THEME_KEY,next);}catch(e){}
+  });
+})();
+
+route();
+})();
+</script>
